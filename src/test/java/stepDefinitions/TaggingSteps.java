@@ -1,7 +1,6 @@
 package stepDefinitions;
 
-import org.junit.Assert;
-
+import static org.junit.jupiter.api.Assertions.*;
 import io.cucumber.java.en.Given;
 
 public class TaggingSteps {
@@ -35,7 +34,7 @@ public class TaggingSteps {
     @Given("This is postpaid recharge test")
     public void this_is_postpaid_recharge_test() {
         System.out.println("This is postpaid recharge test.....");
-        Assert.assertEquals(true, true);
+        assertEquals(true, true);
     }
 
 }

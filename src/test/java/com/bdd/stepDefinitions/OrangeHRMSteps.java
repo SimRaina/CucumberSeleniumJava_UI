@@ -1,4 +1,4 @@
-package stepDefinitions;
+package com.bdd.stepDefinitions;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -11,7 +11,7 @@ import io.cucumber.java.en.When;
 
 import java.util.List;
 
-import org.junit.Assert;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class OrangeHRMSteps {
    
@@ -34,7 +34,7 @@ public class OrangeHRMSteps {
 	public void i_verify_that_the_logo_present_on_page() {
 
 		Boolean status = driver.findElement(By.xpath("//*[@id=\"divLogo\"]/img")).isDisplayed();
-        Assert.assertEquals(true,status);
+        assertEquals(true,status);
 	}
 	
 	@When("Enter username and password")
@@ -67,7 +67,7 @@ public class OrangeHRMSteps {
 	@Then("User must successfully login to the Dashboard page")
 	public void user_must_successfully_login_to_the_dashboard_page() {
 		String text=driver.findElement(By.xpath("//*[@id=\"content\"]/div/div[1]/h1")).getText();
-        Assert.assertEquals(text,"Dashboard");
+        assertEquals(text,"Dashboard");
 	}
 
 

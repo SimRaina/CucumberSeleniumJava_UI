@@ -14,16 +14,17 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.7</maven.compiler.source>
-    <maven.compiler.target>1.7</maven.compiler.target>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
   </properties>
 
   <dependencies>
+    <!-- JUnit 5 (Jupiter) -->
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.11</version>
-      <scope>test</scope>
+     	<groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>5.11.4</version>
+        <scope>test</scope>
     </dependency>
     
     <dependency>
@@ -37,54 +38,41 @@
 	<dependency>
   	  <groupId>io.cucumber</groupId>
    	  <artifactId>cucumber-core</artifactId>
-   	  <version>6.2.2</version>
+   	  <version>7.18.0</version>
 	</dependency>
-    
-    <!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-html -->
-	<dependency>
-  	  <groupId>io.cucumber</groupId>
-   	  <artifactId>cucumber-html</artifactId>
-   	  <version>0.2.7</version>
-	</dependency>
-    
-    
-    <!-- https://mvnrepository.com/artifact/net.sourceforge.cobertura/cobertura -->
-	<dependency>
-   		 <groupId>net.sourceforge.cobertura</groupId>
-   		 <artifactId>cobertura</artifactId>
-   		 <version>2.1.1</version>
-   		 <scope>test</scope>
-	</dependency>
-    
-    
+	
     <!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-java -->
 	<dependency>
     	<groupId>io.cucumber</groupId>
     	<artifactId>cucumber-java</artifactId>
-    	<version>6.2.2</version>
+    	<version>7.18.0</version>
 	</dependency>
-	
-	<!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-junit -->
- 	<dependency>
-   		 <groupId>io.cucumber</groupId>
-    	 <artifactId>cucumber-junit</artifactId>
-    	<version>6.2.2</version>
-     	<scope>test</scope>
-	</dependency>
-	
-	<!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-jvm-deps -->
+
 	<dependency>
-   		 <groupId>io.cucumber</groupId>
-    	 <artifactId>cucumber-jvm-deps</artifactId>
-    	 <version>1.0.6</version>
-    	 <scope>provided</scope>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-junit-platform-engine</artifactId>
+        <version>7.18.0</version>
+        <scope>test</scope>
+    </dependency>
+
+      <dependency>
+          <groupId>org.junit.platform</groupId>
+          <artifactId>junit-platform-suite</artifactId>
+          <version>1.11.4</version>
+          <scope>test</scope>
+      </dependency>
+    <dependency>
+    	<groupId>org.junit.platform</groupId>
+    	<artifactId>junit-platform-suite-api</artifactId>
+    	<version>1.11.4</version>
+    	<scope>test</scope>
 	</dependency>
 	
 	<!-- https://mvnrepository.com/artifact/net.masterthought/cucumber-reporting -->
 	<dependency>
   		  <groupId>net.masterthought</groupId>
    		  <artifactId>cucumber-reporting</artifactId>
-    	  <version>5.3.0</version>
+    	  <version>5.7.0</version>
 	</dependency>
 	
 	<!-- https://mvnrepository.com/artifact/org.hamcrest/hamcrest-core -->
@@ -95,29 +83,12 @@
     	 <scope>test</scope>
 	</dependency>
 	
-	<!-- https://mvnrepository.com/artifact/io.cucumber/gherkin -->
-	<dependency>
-  	  <groupId>io.cucumber</groupId>
-   	  <artifactId>gherkin</artifactId>
-   	  <version>14.0.1</version>
-	</dependency>
-	
 	<!-- https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
 	<dependency>
     	<groupId>org.seleniumhq.selenium</groupId>
     	<artifactId>selenium-java</artifactId>
-    	<version>4.18.1</version>
-	</dependency>	
-	
-	<!-- https://mvnrepository.com/artifact/com.sun/tools -->
-	<dependency>
-   		 <groupId>com.sun</groupId>
-    	 <artifactId>tools</artifactId>
-    	 <version>1.8</version>
-    	 <scope>system</scope>
-    	 <systemPath>C:\Program Files\Java\jdk1.8.0_281\lib\tools.jar</systemPath>
-	</dependency>
-	
+    	<version>4.38.0</version>
+	</dependency>		
   </dependencies>
 
   <build>
@@ -140,6 +111,14 @@
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
           <version>2.22.1</version>
+        </plugin>
+         <plugin>
+           <groupId>org.apache.maven.plugins</groupId>
+           <artifactId>maven-failsafe-plugin</artifactId>
+           <version>3.2.5</version>
+           <configuration>
+              <useModulePath>false</useModulePath>
+           </configuration>
         </plugin>
         <plugin>
           <artifactId>maven-jar-plugin</artifactId>

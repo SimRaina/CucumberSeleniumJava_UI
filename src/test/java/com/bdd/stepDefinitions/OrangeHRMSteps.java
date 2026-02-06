@@ -1,4 +1,4 @@
-package stepDefinitions;
+package com.bdd.stepDefinitions;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;

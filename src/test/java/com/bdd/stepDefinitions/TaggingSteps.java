@@ -1,4 +1,4 @@
-package stepDefinitions;
+package com.bdd.stepDefinitions;
 
 import static org.junit.jupiter.api.Assertions.*;
 import io.cucumber.java.en.Given;
